@@ -1,0 +1,144 @@
+@import "tailwindcss";
+@import "@fontsource-variable/saira";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Theme colors. Components use the names below, never raw color values. */
+/* The dark blue of a road at night and the light of the instruments. */
+:root {
+  --font-body: "Saira Variable", system-ui, sans-serif;
+  --font-code: ui-monospace, monospace;
+  --page: #eef1f4;
+  --surface: #ffffff;
+  --hover: #e8edf1;
+  --line: #d8dfe6;
+  --line-strong: #aab6c2;
+  --ink: #111a24;
+  --muted: #55636f;
+  --accent: #0a6880;
+  --accent-strong: #075468;
+  --accent-soft: #d9eff5;
+  --accent-ink: #07566b;
+  --on-accent: #ffffff;
+  --focus: #0a6880;
+  --sidebar: #0f1720;
+  --sidebar-active: #1f3140;
+  --on-sidebar: #e6eef4;
+  --control-radius: 6px;
+  --card-radius: 8px;
+}
+:root.dark {
+  --page: #0a1016;
+  --surface: #121b24;
+  --hover: #1c2833;
+  --line: #233140;
+  --line-strong: #43566a;
+  --ink: #e6eef4;
+  --muted: #98a8b6;
+  --accent: #56c7de;
+  --accent-strong: #83d9ea;
+  --accent-soft: #123642;
+  --accent-ink: #8fdff0;
+  --on-accent: #04212a;
+  --focus: #56c7de;
+  --sidebar: #0a1016;
+}
+
+@theme inline {
+  --font-sans: var(--font-body);
+  --font-mono: var(--font-code);
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-hover: var(--hover);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-ink: var(--accent-ink);
+  --color-on-accent: var(--on-accent);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-active: var(--sidebar-active);
+  --color-on-sidebar: var(--on-sidebar);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-danger-ink: var(--danger-ink);
+  --color-serious-soft: var(--serious-soft);
+  --color-serious-ink: var(--serious-ink);
+  --color-warning-soft: var(--warning-soft);
+  --color-warning-ink: var(--warning-ink);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-success-ink: var(--success-ink);
+  --radius-control: var(--control-radius);
+  --radius-card: var(--card-radius);
+}
+
+/* Status colors are the same in every theme: they always mean good, warning or bad. */
+:root {
+  color-scheme: light;
+  --success: #1c7a4b;
+  --danger: #c22f31;
+  --danger-soft: #fce8e7;
+  --danger-ink: #a32022;
+  --serious: #e8762c;
+  --warning: #e0ab1b;
+  --serious-soft: #fdeadd;
+  --serious-ink: #96420d;
+  --warning-soft: #fcf1d2;
+  --warning-ink: #755000;
+  --success-soft: #e0f3e4;
+  --success-ink: #14682a;
+  --series-1: #257de0;
+  --series-2: #f47230;
+  --series-3: #00b894;
+  --status-critical: #c22f31;
+  --status-high: #e8702a;
+  --status-medium: #e0a100;
+  --status-low: #8a97a6;
+  --status-good: #2f9e4d;
+}
+:root.dark {
+  color-scheme: dark;
+  --success: #2f9e68;
+  --danger: #cf4a4b;
+  --danger-soft: #43201f;
+  --serious: #e98445;
+  --warning: #dfb443;
+  --danger-ink: #ffa3a0;
+  --serious-soft: #43291a;
+  --serious-ink: #ffb68a;
+  --warning-soft: #3d3112;
+  --warning-ink: #f3cc62;
+  --success-soft: #1a3a23;
+  --success-ink: #8ddb9f;
+  --series-1: #338ced;
+  --series-2: #e76624;
+  --series-3: #00a888;
+}
+
+@layer base {
+  html {
+    background: var(--page);
+    color: var(--ink);
+    font-family: var(--font-body);
+    -webkit-text-size-adjust: 100%;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}

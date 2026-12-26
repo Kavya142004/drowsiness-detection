@@ -1,0 +1,9 @@
+{
+ "pictures": 4000,
+ "accuracy": 0.9878,
+ "auc": 0.9907,
+ "closed_found": 0.976,
+ "open_called_closed": 0.0005,
+ "people": 16,
+ "worst_person": 0.53
+}

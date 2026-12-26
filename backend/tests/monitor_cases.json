@@ -1,0 +1,807 @@
+{
+ "pictures_per_second": 10,
+ "normal": {
+  "face": true,
+  "ear": 0.3,
+  "closed": 0.05,
+  "mouth": 0.05,
+  "pitch": 4,
+  "yaw": 2
+ },
+ "cases": [
+  {
+   "name": "calibration",
+   "steps": [
+    [
+     3,
+     {}
+    ]
+   ],
+   "expected": {
+    "level": "calibrating",
+    "alarms": 0,
+    "events": []
+   }
+  },
+  {
+   "name": "narrow eyes are normal for this person",
+   "steps": [
+    [
+     10,
+     {
+      "ear": 0.21
+     }
+    ]
+   ],
+   "expected": {
+    "level": "awake",
+    "open_ear": 0.21,
+    "alarms": 0,
+    "events": []
+   }
+  },
+  {
+   "name": "blinks are not alarms",
+   "steps": [
+    [
+     5,
+     {}
+    ],
+    [
+     0.2,
+     {
+      "ear": 0.08,
+      "closed": 0.97
+     }
+    ],
+    [
+     3,
+     {}
+    ],
+    [
+     0.2,
+     {
+      "ear": 0.08,
+      "closed": 0.97
+     }
+    ],
+    [
+     3,
+     {}
+    ],
+    [
+     0.2,
+     {
+      "ear": 0.08,
+      "closed": 0.97
+     }
+    ],
+    [
+     3,
+     {}
+    ],
+    [
+     0.2,
+     {
+      "ear": 0.08,
+      "closed": 0.97
+     }
+    ],
+    [
+     3,
+     {}
+    ],
+    [
+     0.2,
+     {
+      "ear": 0.08,
+      "closed": 0.97
+     }
+    ],
+    [
+     3,
+     {}
+    ],
+    [
+     0.2,
+     {
+      "ear": 0.08,
+      "closed": 0.97
+     }
+    ],
+    [
+     3,
+     {}
+    ]
+   ],
+   "expected": {
+    "level": "awake",
+    "blinks": 6,
+    "alarms": 0,
+    "events": []
+   }
+  },
+  {
+   "name": "closed eyes",
+   "steps": [
+    [
+     5,
+     {}
+    ],
+    [
+     2,
+     {
+      "ear": 0.08,
+      "closed": 0.97
+     }
+    ]
+   ],
+   "expected": {
+    "level": "alarm",
+    "reason": "eyes_closed",
+    "alarms": 1,
+    "events": [
+     "eyes_closed"
+    ]
+   }
+  },
+  {
+   "name": "one alarm for one long closure",
+   "steps": [
+    [
+     5,
+     {}
+    ],
+    [
+     6,
+     {
+      "ear": 0.08,
+      "closed": 0.97
+     }
+    ],
+    [
+     1,
+     {}
+    ]
+   ],
+   "expected": {
+    "level": "awake",
+    "reason": null,
+    "alarms": 1,
+    "events": [
+     "eyes_closed"
+    ]
+   }
+  },
+  {
+   "name": "two closures",
+   "steps": [
+    [
+     5,
+     {}
+    ],
+    [
+     2,
+     {
+      "ear": 0.08,
+      "closed": 0.97
+     }
+    ],
+    [
+     3,
+     {}
+    ],
+    [
+     2,
+     {
+      "ear": 0.08,
+      "closed": 0.97
+     }
+    ],
+    [
+     1,
+     {}
+    ]
+   ],
+   "expected": {
+    "level": "awake",
+    "alarms": 2,
+    "events": [
+     "eyes_closed",
+     "eyes_closed"
+    ]
+   }
+  },
+  {
+   "name": "only the network says closed",
+   "steps": [
+    [
+     5,
+     {}
+    ],
+    [
+     3,
+     {
+      "closed": 0.9
+     }
+    ]
+   ],
+   "expected": {
+    "level": "awake",
+    "closed": false,
+    "alarms": 0,
+    "events": []
+   }
+  },
+  {
+   "name": "only the points say closed",
+   "steps": [
+    [
+     5,
+     {}
+    ],
+    [
+     3,
+     {
+      "ear": 0.1
+     }
+    ]
+   ],
+   "expected": {
+    "level": "awake",
+    "closed": false,
+    "alarms": 0,
+    "events": []
+   }
+  },
+  {
+   "name": "head down",
+   "steps": [
+    [
+     5,
+     {}
+    ],
+    [
+     2.5,
+     {
+      "pitch": 30
+     }
+    ]
+   ],
+   "expected": {
+    "level": "alarm",
+    "reason": "head_down",
+    "alarms": 1,
+    "events": [
+     "head_down"
+    ]
+   }
+  },
+  {
+   "name": "a short look at the speed",
+   "steps": [
+    [
+     5,
+     {}
+    ],
+    [
+     1.5,
+     {
+      "pitch": 30
+     }
+    ],
+    [
+     2,
+     {}
+    ]
+   ],
+   "expected": {
+    "level": "awake",
+    "alarms": 0,
+    "events": []
+   }
+  },
+  {
+   "name": "looking to the left",
+   "steps": [
+    [
+     5,
+     {}
+    ],
+    [
+     3,
+     {
+      "yaw": -45
+     }
+    ]
+   ],
+   "expected": {
+    "level": "alarm",
+    "reason": "looking_away",
+    "alarms": 1,
+    "events": [
+     "looking_away"
+    ]
+   }
+  },
+  {
+   "name": "a look into the mirror",
+   "steps": [
+    [
+     5,
+     {}
+    ],
+    [
+     2,
+     {
+      "yaw": 45
+     }
+    ],
+    [
+     2,
+     {}
+    ]
+   ],
+   "expected": {
+    "level": "awake",
+    "alarms": 0,
+    "events": []
+   }
+  },
+  {
+   "name": "three yawns",
+   "steps": [
+    [
+     5,
+     {}
+    ],
+    [
+     2,
+     {
+      "mouth": 0.8
+     }
+    ],
+    [
+     5,
+     {}
+    ],
+    [
+     2,
+     {
+      "mouth": 0.8
+     }
+    ],
+    [
+     5,
+     {}
+    ],
+    [
+     2,
+     {
+      "mouth": 0.8
+     }
+    ],
+    [
+     5,
+     {}
+    ]
+   ],
+   "expected": {
+    "level": "tired",
+    "yawns": 3,
+    "alarms": 0,
+    "events": [
+     "yawn",
+     "yawn",
+     "yawn",
+     "tired"
+    ]
+   }
+  },
+  {
+   "name": "speaking is not a yawn",
+   "steps": [
+    [
+     5,
+     {}
+    ],
+    [
+     0.5,
+     {
+      "mouth": 0.8
+     }
+    ],
+    [
+     2,
+     {}
+    ],
+    [
+     0.5,
+     {
+      "mouth": 0.8
+     }
+    ],
+    [
+     2,
+     {}
+    ],
+    [
+     0.5,
+     {
+      "mouth": 0.8
+     }
+    ],
+    [
+     2,
+     {}
+    ],
+    [
+     0.5,
+     {
+      "mouth": 0.8
+     }
+    ],
+    [
+     2,
+     {}
+    ]
+   ],
+   "expected": {
+    "level": "awake",
+    "yawns": 0,
+    "alarms": 0,
+    "events": []
+   }
+  },
+  {
+   "name": "eyes closed for one of five seconds",
+   "steps": [
+    [
+     5,
+     {}
+    ],
+    [
+     1,
+     {
+      "ear": 0.08,
+      "closed": 0.97
+     }
+    ],
+    [
+     4,
+     {}
+    ],
+    [
+     1,
+     {
+      "ear": 0.08,
+      "closed": 0.97
+     }
+    ],
+    [
+     4,
+     {}
+    ],
+    [
+     1,
+     {
+      "ear": 0.08,
+      "closed": 0.97
+     }
+    ],
+    [
+     4,
+     {}
+    ],
+    [
+     1,
+     {
+      "ear": 0.08,
+      "closed": 0.97
+     }
+    ],
+    [
+     4,
+     {}
+    ],
+    [
+     1,
+     {
+      "ear": 0.08,
+      "closed": 0.97
+     }
+    ],
+    [
+     4,
+     {}
+    ],
+    [
+     1,
+     {
+      "ear": 0.08,
+      "closed": 0.97
+     }
+    ],
+    [
+     4,
+     {}
+    ],
+    [
+     1,
+     {
+      "ear": 0.08,
+      "closed": 0.97
+     }
+    ],
+    [
+     4,
+     {}
+    ],
+    [
+     1,
+     {
+      "ear": 0.08,
+      "closed": 0.97
+     }
+    ],
+    [
+     4,
+     {}
+    ],
+    [
+     1,
+     {
+      "ear": 0.08,
+      "closed": 0.97
+     }
+    ],
+    [
+     4,
+     {}
+    ],
+    [
+     1,
+     {
+      "ear": 0.08,
+      "closed": 0.97
+     }
+    ],
+    [
+     4,
+     {}
+    ],
+    [
+     1,
+     {
+      "ear": 0.08,
+      "closed": 0.97
+     }
+    ],
+    [
+     4,
+     {}
+    ],
+    [
+     1,
+     {
+      "ear": 0.08,
+      "closed": 0.97
+     }
+    ],
+    [
+     4,
+     {}
+    ]
+   ],
+   "expected": {
+    "level": "tired",
+    "perclos": 0.2,
+    "alarms": 0,
+    "events": [
+     "tired"
+    ]
+   }
+  },
+  {
+   "name": "rested after a minute",
+   "steps": [
+    [
+     5,
+     {}
+    ],
+    [
+     1,
+     {
+      "ear": 0.08,
+      "closed": 0.97
+     }
+    ],
+    [
+     4,
+     {}
+    ],
+    [
+     1,
+     {
+      "ear": 0.08,
+      "closed": 0.97
+     }
+    ],
+    [
+     4,
+     {}
+    ],
+    [
+     1,
+     {
+      "ear": 0.08,
+      "closed": 0.97
+     }
+    ],
+    [
+     4,
+     {}
+    ],
+    [
+     1,
+     {
+      "ear": 0.08,
+      "closed": 0.97
+     }
+    ],
+    [
+     4,
+     {}
+    ],
+    [
+     1,
+     {
+      "ear": 0.08,
+      "closed": 0.97
+     }
+    ],
+    [
+     4,
+     {}
+    ],
+    [
+     1,
+     {
+      "ear": 0.08,
+      "closed": 0.97
+     }
+    ],
+    [
+     4,
+     {}
+    ],
+    [
+     1,
+     {
+      "ear": 0.08,
+      "closed": 0.97
+     }
+    ],
+    [
+     4,
+     {}
+    ],
+    [
+     1,
+     {
+      "ear": 0.08,
+      "closed": 0.97
+     }
+    ],
+    [
+     4,
+     {}
+    ],
+    [
+     1,
+     {
+      "ear": 0.08,
+      "closed": 0.97
+     }
+    ],
+    [
+     4,
+     {}
+    ],
+    [
+     1,
+     {
+      "ear": 0.08,
+      "closed": 0.97
+     }
+    ],
+    [
+     4,
+     {}
+    ],
+    [
+     1,
+     {
+      "ear": 0.08,
+      "closed": 0.97
+     }
+    ],
+    [
+     4,
+     {}
+    ],
+    [
+     1,
+     {
+      "ear": 0.08,
+      "closed": 0.97
+     }
+    ],
+    [
+     4,
+     {}
+    ],
+    [
+     61,
+     {}
+    ]
+   ],
+   "expected": {
+    "level": "awake",
+    "perclos": 0,
+    "alarms": 0,
+    "events": [
+     "tired"
+    ]
+   }
+  },
+  {
+   "name": "nobody is there",
+   "steps": [
+    [
+     5,
+     {}
+    ],
+    [
+     4,
+     {
+      "face": false
+     }
+    ]
+   ],
+   "expected": {
+    "level": "no_face",
+    "alarms": 0,
+    "events": [
+     "no_face"
+    ]
+   }
+  },
+  {
+   "name": "the face comes back",
+   "steps": [
+    [
+     5,
+     {}
+    ],
+    [
+     4,
+     {
+      "face": false
+     }
+    ],
+    [
+     1,
+     {}
+    ]
+   ],
+   "expected": {
+    "level": "awake",
+    "alarms": 0,
+    "events": [
+     "no_face"
+    ]
+   }
+  }
+ ]
+}

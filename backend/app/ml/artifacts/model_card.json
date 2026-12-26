@@ -1,0 +1,38 @@
+{
+ "version": "2026-12-26",
+ "weights": 80849,
+ "training_pictures": 16047,
+ "milliseconds": 0.47,
+ "test": {
+  "face": {
+   "pictures": 628,
+   "accuracy": 0.949,
+   "auc": 0.9934,
+   "closed_found": 0.9643,
+   "open_called_closed": 0.0524
+  },
+  "infrared": {
+   "pictures": 954,
+   "accuracy": 0.999,
+   "auc": 1.0,
+   "closed_found": 1.0,
+   "open_called_closed": 0.0016
+  },
+  "phone": {
+   "pictures": 363,
+   "accuracy": 0.9972,
+   "auc": 1.0,
+   "closed_found": 0.9943,
+   "open_called_closed": 0.0
+  }
+ },
+ "people": {
+  "pictures": 4000,
+  "accuracy": 0.9878,
+  "auc": 0.9907,
+  "closed_found": 0.976,
+  "open_called_closed": 0.0005,
+  "people": 16,
+  "worst_person": 0.53
+ }
+}
